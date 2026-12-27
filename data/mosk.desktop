@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=mosk
+GenericName=On-Screen Keyboard
+Comment=Configurable on-screen keyboard for Plasma Wayland
+Exec=mosk
+Icon=input-keyboard-virtual
+Categories=Utility;Accessibility;
+Keywords=osk;virtual;keyboard;
+Actions=edit;
+
+[Desktop Action edit]
+Name=Edit Layouts
+Exec=mosk edit

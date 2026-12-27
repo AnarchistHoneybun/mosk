@@ -1,0 +1,29 @@
+{
+  "name": "Text and shortcuts",
+  "opacity": 0.95,
+  "idleOpacity": 0.4,
+  "idleDelayMs": 3000,
+  "keys": [
+    {"x": 0, "y": 0, "w": 2, "action": {"text": "On my way!"}},
+    {"x": 2, "y": 0, "w": 2, "action": {"text": "Thank you!"}},
+    {"label": "Reply", "x": 4, "y": 0, "w": 2, "action": {"text": "Hi, thanks for your message. I'll get back to you soon."}},
+    {"label": "Email", "x": 6, "y": 0, "w": 2, "action": {"text": "someone@example.com"}},
+    {"x": 0, "y": 1, "w": 2, "action": {"text": "git status"}},
+    {"x": 2, "y": 1, "w": 2, "action": {"text": "git diff"}},
+    {"x": 4, "y": 1, "w": 2, "action": {"text": "ls -la"}},
+    {"x": 6, "y": 1, "w": 2, "action": {"text": "code ."}},
+    {"label": "Undo", "x": 0, "y": 2.25, "action": {"combo": ["KEY_LEFTCTRL", "KEY_Z"]}},
+    {"label": "Cut", "x": 1, "y": 2.25, "action": {"combo": ["KEY_LEFTCTRL", "KEY_X"]}},
+    {"label": "Copy", "x": 2, "y": 2.25, "action": {"combo": ["KEY_LEFTCTRL", "KEY_C"]}},
+    {"label": "Paste", "x": 3, "y": 2.25, "action": {"combo": ["KEY_LEFTCTRL", "KEY_V"]}},
+    {"label": "Select all", "x": 4, "y": 2.25, "w": 2, "action": {"combo": ["KEY_LEFTCTRL", "KEY_A"]}},
+    {"label": "⌫ word", "x": 6, "y": 2.25, "w": 2, "action": {"combo": ["KEY_LEFTCTRL", "KEY_BACKSPACE"]}},
+    {"label": "Ctrl", "x": 0, "y": 3.25, "action": {"key": "KEY_LEFTCTRL"}},
+    {"label": "Shift", "x": 1, "y": 3.25, "action": {"key": "KEY_LEFTSHIFT"}},
+    {"label": "Alt", "x": 2, "y": 3.25, "action": {"key": "KEY_LEFTALT"}},
+    {"label": "Tab", "x": 3, "y": 3.25, "action": {"key": "KEY_TAB"}},
+    {"label": "Space", "x": 4, "y": 3.25, "w": 1.5, "action": {"key": "KEY_SPACE"}},
+    {"label": "Enter", "x": 5.5, "y": 3.25, "w": 1.5, "action": {"key": "KEY_ENTER"}},
+    {"label": "⌨", "x": 7.0, "y": 3.25, "action": {"layout": "full"}}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "High contrast",
+  "background": "#000000",
+  "border": "#ffffff",
+  "key": "#000000",
+  "keyBorder": "#ffffff",
+  "text": "#ffffff",
+  "mutedText": "#ffffff",
+  "accent": "#ffd500",
+  "radius": 3
+}

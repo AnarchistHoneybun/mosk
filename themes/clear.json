@@ -1,0 +1,11 @@
+{
+  "name": "Clear",
+  "background": "#00000000",
+  "border": "#00000000",
+  "key": "#99101214",
+  "keyBorder": "#66ffffff",
+  "text": "#ffffff",
+  "mutedText": "#ffffff",
+  "accent": "#4a90d9",
+  "radius": 8
+}

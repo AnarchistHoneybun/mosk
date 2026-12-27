@@ -1,0 +1,16 @@
+{
+  "name": "Player",
+  "opacity": 0.95,
+  "idleOpacity": 0.25,
+  "idleDelayMs": 2000,
+  "keys": [
+    {"label": "⛶", "x": 0, "y": 0, "action": {"key": "KEY_F"}},
+    {"label": "↑", "x": 1, "y": 0, "action": {"key": "KEY_UP"}},
+    {"label": "Mute", "x": 2, "y": 0, "action": {"key": "KEY_M"}},
+    {"label": "←", "x": 0, "y": 1, "action": {"key": "KEY_LEFT"}},
+    {"label": "↓", "x": 1, "y": 1, "action": {"key": "KEY_DOWN"}},
+    {"label": "→", "x": 2, "y": 1, "action": {"key": "KEY_RIGHT"}},
+    {"label": "Esc", "x": 0, "y": 2, "action": {"key": "KEY_ESC"}},
+    {"label": "⏯", "x": 1, "y": 2, "w": 2, "action": {"key": "KEY_SPACE"}}
+  ]
+}

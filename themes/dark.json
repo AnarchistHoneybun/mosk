@@ -1,0 +1,11 @@
+{
+  "name": "Dark",
+  "background": "#212429",
+  "border": "#3b4048",
+  "key": "#33373d",
+  "keyBorder": "#4d535c",
+  "text": "#f2f4f7",
+  "mutedText": "#a7aeb8",
+  "accent": "#4a90d9",
+  "radius": 6
+}

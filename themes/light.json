@@ -1,0 +1,11 @@
+{
+  "name": "Light",
+  "background": "#e3e6ea",
+  "border": "#c0c5cc",
+  "key": "#fbfcfd",
+  "keyBorder": "#c3c8cf",
+  "text": "#22262b",
+  "mutedText": "#5a626c",
+  "accent": "#2f7fd0",
+  "radius": 6
+}
