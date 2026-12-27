@@ -66,6 +66,7 @@ qt_add_resources(mosk mosk_resources PREFIX / FILES
 
 install(TARGETS mosk RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/mosk.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/mosk.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES data/70-mosk-uinput.rules DESTINATION lib/udev/rules.d)
 
 enable_testing()

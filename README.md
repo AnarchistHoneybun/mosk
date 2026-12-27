@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="data/mosk.svg" alt="mosk icon" width="128">
+</p>
+
 # mosk
 
 My on-screen keyboard: a configurable one for KDE Plasma on Wayland. It stays above fullscreen windows, never takes focus, and fades when you're not using it.
