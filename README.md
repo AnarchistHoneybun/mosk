@@ -48,7 +48,8 @@ Each layout is a JSON file in `~/.config/mosk/layouts/`, which you can also edit
 - `keys`: each has `x`, `y`, `w`, `h` in key widths, `label`, `shiftLabel` and an `action`:
   - `{"key": "KEY_LEFT"}`: names are from `/usr/include/linux/input-event-codes.h`
   - `{"combo": ["KEY_LEFTCTRL", "KEY_C"]}`
-  - `{"text": "code ."}` types text on one line, using the current system layout. It doesn't press Enter. The file is plain text: no passwords.
+  - `{"text": "code ."}` types text on one line, using the current system layout. The file is plain text: no passwords.
+  - `{"text": "git status", "key": "KEY_ENTER"}` types the text, then presses the key. A `combo` works too.
   - `{"layout": "full"}` or `{"layout": "next"}`
 
 See [`examples`](examples/README.md) for more layouts, with screenshots.

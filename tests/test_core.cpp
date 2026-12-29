@@ -131,6 +131,30 @@ private Q_SLOTS:
         QCOMPARE(sent, QStringList({"+ENTER"}));
     }
 
+    void pressesKeysAfterText()
+    {
+        KeyEngine engine(std::make_unique<RecordingSink>());
+        engine.setKeymap(Keymap::fromNames("us"));
+        Key text = key({KEY_ENTER});
+        text.text = QStringLiteral("ls");
+        QCOMPARE(text.defaultLabel(), "ls ↵");
+        engine.press(text);
+        QTRY_VERIFY(!engine.typing());
+        QCOMPARE(sent, QStringList({"+L", "-L", "+S", "-S", "+ENTER", "-ENTER"}));
+        sent.clear();
+        text.text = QStringLiteral("a");
+        text.codes = {KEY_LEFTCTRL, KEY_C};
+        engine.press(text);
+        QTRY_VERIFY(!engine.typing());
+        QCOMPARE(sent, QStringList({"+A", "-A", "+LEFTCTRL", "+C", "-C", "-LEFTCTRL"}));
+        // Not half of it: Enter alone would run whatever is there.
+        sent.clear();
+        text.text = QStringLiteral("€");
+        engine.press(text);
+        QTest::qWait(50);
+        QVERIFY(sent.isEmpty());
+    }
+
     void typesAllOrNothing()
     {
         KeyEngine engine(std::make_unique<RecordingSink>());
@@ -209,6 +233,9 @@ private Q_SLOTS:
         QTest::newRow("no action") << QByteArray(R"({"keys":[{"label":"A"}]})") << "exactly one";
         QTest::newRow("line break") << QByteArray(R"({"keys":[{"action":{"text":"ls\n"}}]})") << "line breaks";
         QTest::newRow("empty text") << QByteArray(R"({"keys":[{"action":{"text":""}}]})") << "1 to 1000";
+        QTest::newRow("text and layout") << QByteArray(R"({"keys":[{"action":{"text":"ls","layout":"full"}}]})") << "exactly one";
+        QTest::newRow("text and two") << QByteArray(R"({"keys":[{"action":{"text":"ls","key":"KEY_A","combo":["KEY_B"]}}]})") << "exactly one";
+        QTest::newRow("bad key after text") << QByteArray(R"({"keys":[{"action":{"text":"ls","key":"KEY_NOPE"}}]})") << "KEY_NOPE";
         QTest::newRow("range") << QByteArray(R"({"idleOpacity":7,"keys":[{"action":{"key":"KEY_A"}}]})") << "idleOpacity";
     }
 

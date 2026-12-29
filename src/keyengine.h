@@ -21,7 +21,8 @@ public:
     // repeat. Other shortcuts are sent at once: one that locks the screen or
     // changes windows could otherwise leave its key held down there.
     //
-    // A key with text types it, without any modifiers. Until that is done,
+    // A key with text types it, without any modifiers, and then presses its
+    // codes, if it has any. Until that is done,
     // other clicks do nothing: they would end up in the middle of it.
     void press(const Key &key, bool withShift = false);
     void release();
@@ -44,7 +45,7 @@ Q_SIGNALS:
 
 private:
     void send(int code, bool down);
-    void type(const QString &text);
+    void type(const Key &key);
     void typeNext();
     void disarmUnlocked();
 

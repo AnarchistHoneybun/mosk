@@ -92,7 +92,8 @@ public:
     Q_INVOKABLE void setCodes(const QList<int> &codes);
     Q_INVOKABLE void setMainKey(int code); // keeps the modifiers sent with it
     Q_INVOKABLE void setSentModifier(int modifier, bool sent);
-    Q_INVOKABLE void setText(const QString &text);
+    Q_INVOKABLE void setText(const QString &text); // keeps what is pressed after it
+    Q_INVOKABLE void setEnterAfterText(bool enter);
     Q_INVOKABLE void clearAction();
     Q_INVOKABLE void setTargetLayout(const QString &layout);
 

@@ -4,6 +4,5 @@
 
 # To build
 
-- [ ] Let a key that types text also press Enter, as an option. How is undecided.
 - [ ] Low priority: proper window cycling. With Alt locked, Tab only switches between the last two windows, because Alt is released after each Tab. Perhaps a dedicated key that keeps Alt down until a pause.
 - [ ] Last: packaging (PKGBUILD or another way), once it's decided how to distribute mosk.

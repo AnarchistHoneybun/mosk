@@ -12,7 +12,8 @@ struct Key {
     double y = 0;
     double w = 1;
     double h = 1;
-    // Exactly one of these is set (none, for a new key in the editor).
+    // One of these is set (none, for a new key in the editor). Text can also
+    // have codes, which are pressed after it.
     QList<int> codes; // pressed in order, released in reverse
     QString layout; // layout to switch to, or "next"
     QString text; // to type, on one line

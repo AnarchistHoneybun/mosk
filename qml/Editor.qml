@@ -315,11 +315,22 @@ ApplicationWindow {
                             editor.setText(text)
                         }
                     }
+                    CheckBox {
+                        visible: window.kind === 1
+                        enabled: !!editor.key.text
+                        // A layout file can have another key here.
+                        text: qsTr("Then press %1").arg(editor.key.sends || "Enter")
+                        checked: !!editor.key.sends
+                        onToggled: {
+                            editor.setEnterAfterText(checked)
+                            checked = Qt.binding(() => !!editor.key.sends)
+                        }
+                    }
                     Label {
                         visible: window.kind === 1
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
-                        text: qsTr("Saved as plain text, so don't use it for passwords. Enter isn't pressed after it.")
+                        text: qsTr("Saved as plain text, so don't use it for passwords.")
                     }
 
                     ColumnLayout {

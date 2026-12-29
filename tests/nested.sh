@@ -236,13 +236,13 @@ typing) # a text key made in the editor types it on the running keyboard
     input key:108 key:28 sleep:300; shot kind  # Down, Enter: Type text
     input move:1100,268 down up
     for code in 46 24 32 18 57 52; do input key:$code; done # code .
-    sleep 0.3; shot text
+    input move:1030,303 down up; sleep 0.3; shot text # Then press Enter
     input keydown:29 key:31 keyup:29
     file=$XDG_CONFIG_HOME/mosk/layouts/arrows.json
-    check "the editor saves the text" grep -q '"action": {"text": "code ."}' "$file"
+    check "the editor saves the text and Enter" grep -q '"action": {"text": "code .", "key": "KEY_ENTER"}' "$file"
     kill $edit; sleep 0.8; shot panel
     input move:1208,608 down up
-    typed="" && for k in C O D E SPACE DOT; do typed+="KEY_$k down KEY_$k up "; done
+    typed="" && for k in C O D E SPACE DOT ENTER; do typed+="KEY_$k down KEY_$k up "; done
     check "clicking the key types it" keys "${typed% }"
     echo '{"keys": [{"w": 3, "h": 2, "action": {"text": "5 €"}}]}' >"$XDG_CONFIG_HOME/mosk/layouts/euro.json"
     "$bin/mosk" --layout euro; sleep 0.5; input down up

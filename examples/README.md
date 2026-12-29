@@ -28,7 +28,7 @@ The keys are the ones that mpv and Zathura use by default. If you have changed y
 
 <img src="screenshots/text-and-shortcuts.png" alt="A wide keyboard with text, shortcut and modifier keys" width="476">
 
-- **Text:** `git status` or a whole sentence in one click. Without a `label`, the key shows its text. mosk doesn't press Enter after it.
+- **Text:** `git status` or a whole sentence in one click. Without a `label`, the key shows its text. To also press Enter, add `"key": "KEY_ENTER"` to the action, or tick **Then press Enter** in the editor.
 - **Shortcuts:** Copy is a `combo` of Ctrl and C.
 - **Modifiers:** right-click Ctrl to arm it for the next key, twice to lock it.
 - **Another layout:** ⌨ switches to the full keyboard.

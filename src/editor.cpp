@@ -514,10 +514,20 @@ void Editor::setTargetLayout(const QString &layout)
 void Editor::setText(const QString &text)
 {
     editCurrent([&](Key &key) {
-        key.codes.clear();
+        // Without text, the codes would turn it into a normal key.
+        if (key.text.isEmpty() || text.isEmpty())
+            key.codes.clear();
         key.layout.clear();
         key.text = text;
     }, QStringLiteral("text"));
+}
+
+void Editor::setEnterAfterText(bool enter)
+{
+    editCurrent([&](Key &key) {
+        if (!key.text.isEmpty())
+            key.codes = enter ? QList<int>{KEY_ENTER} : QList<int>{};
+    });
 }
 
 void Editor::clearAction()

@@ -26,19 +26,23 @@ bool isModifierCode(int code)
 
 bool Key::isModifier() const
 {
-    return codes.size() == 1 && isModifierCode(codes.first());
+    return text.isEmpty() && codes.size() == 1 && isModifierCode(codes.first());
 }
 
 QString Key::defaultLabel() const
 {
     if (!layout.isEmpty())
         return layout == QLatin1String("next") ? QStringLiteral("⇄") : QStringLiteral("⇄ ") + layout;
-    if (!text.isEmpty())
-        return text.size() > 16 ? text.left(15) + QStringLiteral("…") : text;
     QStringList labels;
     for (int code : codes)
         labels.append(keyLabelFromCode(code));
-    return labels.join(QLatin1Char('+'));
+    const QString keys = labels.join(QLatin1Char('+'));
+    if (text.isEmpty())
+        return keys;
+    const QString shown = text.size() > 16 ? text.left(15) + QStringLiteral("…") : text;
+    if (codes.isEmpty())
+        return shown;
+    return shown + QLatin1Char(' ') + (codes == QList<int>{KEY_ENTER} ? QStringLiteral("↵") : keys);
 }
 
 double Layout::columns() const
@@ -68,8 +72,11 @@ void parseAction(Key &key, const QJsonValue &value, const QString &where, QStrin
     const QJsonValue text = action.value(QStringLiteral("text"));
     action.finish();
 
-    if (int(!single.isUndefined()) + int(!combo.isUndefined()) + int(!layout.isUndefined()) + int(!text.isUndefined()) != 1) {
-        action.fail(QStringLiteral("needs exactly one of \"key\", \"combo\", \"text\" or \"layout\""));
+    // Text can be followed by a key or a combo.
+    const int others = int(!single.isUndefined()) + int(!combo.isUndefined()) + int(!layout.isUndefined());
+    if (text.isUndefined() ? others != 1 : others > 1 || !layout.isUndefined()) {
+        action.fail(QStringLiteral("needs exactly one of \"key\", \"combo\", \"text\" or \"layout\", "
+                                   "or \"text\" with a \"key\" or \"combo\" to press after it"));
         return;
     }
     if (!text.isUndefined()) {
@@ -78,7 +85,8 @@ void parseAction(Key &key, const QJsonValue &value, const QString &where, QStrin
             action.fail(QStringLiteral("\"text\" must have 1 to %1 characters").arg(Key::MaxTextLength));
         else if (std::any_of(key.text.cbegin(), key.text.cend(), [](QChar c) { return c.category() == QChar::Other_Control; }))
             action.fail(QStringLiteral("\"text\" can't contain line breaks, tabs or other control characters"));
-        return;
+        if (others == 0)
+            return;
     }
     if (!layout.isUndefined()) {
         key.layout = layout.toString();
@@ -169,9 +177,12 @@ QByteArray Layout::toJson() const
             json += "\"layout\": " + quoted(key.layout);
         } else if (!key.text.isEmpty()) {
             json += "\"text\": " + quoted(key.text);
-        } else if (key.codes.size() == 1) {
+            if (!key.codes.isEmpty())
+                json += ", ";
+        }
+        if (key.codes.size() == 1) {
             json += "\"key\": " + quoted(keyNameFromCode(key.codes.first()));
-        } else {
+        } else if (!key.codes.isEmpty() || !key.hasAction()) {
             QByteArrayList names;
             for (int code : key.codes)
                 names.append(quoted(keyNameFromCode(code)));

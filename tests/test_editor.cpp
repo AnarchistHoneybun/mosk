@@ -45,6 +45,10 @@ private Q_SLOTS:
             const Layout copy = Layout::parse(layout.toJson(), id, &error);
             QVERIFY2(error.isEmpty(), qPrintable(error));
             QCOMPARE(copy, layout);
+            layout.keys[3].codes = {KEY_ENTER};
+            layout.keys[2] = layout.keys[3];
+            layout.keys[2].codes = {KEY_LEFTCTRL, KEY_C};
+            QCOMPARE(Layout::parse(layout.toJson(), id, &error), layout);
         }
     }
 
@@ -152,6 +156,24 @@ private Q_SLOTS:
         m_editor->redo();
         m_editor->setCodes({KEY_B});
         QVERIFY(key(0).text.isEmpty());
+    }
+
+    void enterAfterText()
+    {
+        m_editor->select(0);
+        m_editor->setText("ls");
+        QVERIFY(key(0).codes.isEmpty()); // not the key it sent before
+        m_editor->setEnterAfterText(true);
+        m_editor->setText("ls -la");
+        QCOMPARE(key(0).codes, QList<int>({KEY_ENTER}));
+        m_editor->setEnterAfterText(false);
+        QVERIFY(key(0).codes.isEmpty());
+        m_editor->undo();
+        QCOMPARE(key(0).codes, QList<int>({KEY_ENTER}));
+        m_editor->setText("");
+        QVERIFY(!key(0).hasAction());
+        m_editor->setEnterAfterText(true);
+        QVERIFY(!key(0).hasAction());
     }
 
     void saveAndReset()
